@@ -1,0 +1,618 @@
+    :root {
+      --maroon: #8A3334;
+      --gold: #E8B467;
+      --cream-bg: #FBF4E0;
+      --text-brown: #5A2D25;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Source Sans 3", sans-serif;
+      background: linear-gradient(135deg, var(--cream-bg), #fff8e0);
+      color: var(--text-brown);
+    }
+
+    .page {
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Background Mandala */
+    .page::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      left: -150px;
+      width: 500px;
+      height: 700px;
+      background: url('mandala.png') no-repeat;
+      background-size: contain;
+      opacity: 0.1;
+      pointer-events: none;
+      z-index: 0;
+      filter: sepia(100%) saturate(200%) hue-rotate(15deg);
+      animation: slowRotate 60s linear infinite;
+    }
+
+    @keyframes slowRotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Top Right Icon */
+    .icon-top-right {
+      align-self: flex-end;
+      width: 60px;
+      height: 60px;
+      border: 1.2px solid var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      background: rgba(255,255,255,0.1);
+      z-index: 2;
+    }
+
+    .icon-top-right svg { width: 60px; height: 60px; fill: none; stroke: var(--maroon); stroke-width: 1; }
+
+    /* Typography */
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: 42px;
+      line-height: 1.13;
+      color: var(--maroon);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      z-index: 2;
+    }
+
+    .sub-text {
+      font-family: 'Dancing Script', cursive; /* Or 'Great Vibes', 'Parisienne' */
+      font-size: 22px;
+      opacity: 0.9;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+      color: var(--text-brown);
+      margin-bottom: 40px;
+      max-width: 90%;
+      z-index: 2;
+    }
+
+    /* Countdown */
+    .countdown-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .time-box {
+      background-color: var(--maroon);
+      color: white;
+      border-radius: 8px;
+      flex: 1;
+      padding: 15px 5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: shimmer 2s infinite;
+      box-shadow: 0 5px 15px rgba(138, 51, 52, 0.3);
+    }
+
+    @keyframes shimmer {
+      0%, 100% { box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+      50% { box-shadow: 0 0 20px rgba(255,255,255,0.5); }
+    }
+
+    .time-num {
+      font-size: 32px;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .time-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    /* Button + Diya */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+      z-index: 2;
+    }
+
+    .btn-details {
+      background-color: var(--maroon);
+      color: white;
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(138, 51, 52, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-details:hover { box-shadow: 0 6px 15px rgba(138,51,52,0.6); }
+    .btn-details:active { transform: scale(0.98); }
+
+    .diya-container {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+    }
+    .diya-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Page load animation */
+    .animate-up {
+      animation: fadeUp 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    /* Photo Timeline */
+    .photo-timeline-section {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 50px;
+      padding-bottom: 40px;
+      z-index: 2;
+    }
+    .photo-timeline-title {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      color: var(--maroon);
+      margin-bottom: 18px;
+    }
+    .photo-timeline {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.77;
+      overflow: visible;
+    }
+    .timeline-path-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .timeline-path-svg path {
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+    .animated-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      transition: stroke-dashoffset 2s ease-out;
+    }
+
+    .photo-circle {
+      position: absolute;
+      width: 20%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--gold);
+      background: #fff7e6;
+      box-shadow: 10px 20px 13px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out;
+      z-index: 1;
+    }
+    .photo-circle.animate-on-scroll { opacity: 1; transform: translateY(0); }
+    .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Circle positions */
+    .circle1 { top: 7.3%; left: 10%; }
+    .circle2 { top: 26.5%; left: 66.5%; }
+    .circle3 { top: 38.7%; left: 39%; }
+    .circle4 { top: 60.1%; left: 26.5%; }
+
+    @media (max-width: 660px) { .photo-circle { width: 27%; } }
+/* Keep original circle CSS exactly */
+.photo-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden; 
+  border: 4px solid var(--gold);
+  background: #fff7e6;
+  box-shadow: 10px 20px 13px rgba(0, 0, 0, 0.18);
+}
+
+.photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Container positions match old circle positions */
+.photo-container {
+  position: absolute;
+  width: 20%;
+  aspect-ratio: 1;
+}
+
+/* Circle positions */
+.circle1 { top: 7.3%; left: 10%; }
+.circle2 { top: 26.5%; left: 66.5%; }
+.circle3 { top: 38.7%; left: 39%; }
+.circle4 { top: 60.1%; left: 26.5%; }
+
+@media (max-width: 660px) { .photo-container { width: 27%; } }
+
+/* Year labels outside circles */
+.year {
+  position: absolute;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--maroon);
+  top: 50%;
+  opacity: 0;
+  transition: all 2s ease-out;
+}
+
+/* First two years slide in from left */
+.year-left-slide {
+  left: 110%;
+  transform: translateY(-50%) translateX(-50px); /* start left outside */
+}
+.year-left-slide.animate-on-scroll {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0); /* slide to final position */
+}
+
+/* Last two years slide in from right */
+.year-right-slide {
+  right: 110%;
+  transform: translateY(-50%) translateX(50px); /* start right outside */
+}
+.year-right-slide.animate-on-scroll {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0); /* slide to final position */
+}
+/* Move first year slightly lower */
+.circle1 .year-left-slide {
+  top: 60%; /* instead of 50% */
+}
+
+.timeline-subtitle{
+  font-family: 'Dancing Script', cursive; /* Or 'Great Vibes', 'Parisienne' */
+  font-size: 18px;
+  color: var(--text-brown);
+  margin-bottom: 20px;
+  opacity: 0.9;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px); /* start slightly below */
+  transition: all 1s ease-out;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0); /* final position */
+}
+.invitation-section {
+  margin-top: -45px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 2s ease-out; /* subtle and smooth */
+}
+.invitation-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------- */
+/* Divider Image Styling         */
+/* ---------------------------- */
+
+/* Divider Image Styling with Scroll Animation */
+.divider-image-row {
+  margin-bottom: 15px;
+  opacity: 0;
+  transform: translatey(20px); /* slide from left */
+  transition: all 1s ease-out;
+}
+.divider-image-row.visible {
+  opacity: 0.35; /* subtle grey as before */
+  transform: translateX(0);
+}
+
+.divider-image {
+  width: 330px;
+  max-width: 90%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* ---------------------------- */
+/* Title & Subtitle              */
+/* ---------------------------- */
+.invitation-title {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  color: var(--maroon);
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.invitation-title.visible { opacity: 1; transform: translateY(0); }
+
+.invitation-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: var(--text-brown);
+  opacity: 0.9;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.invitation-subtitle.visible { opacity: 1; transform: translateY(0); }
+
+/* Paragraph */
+.invitation-text {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-brown);
+  max-width: 92%;
+  margin: 0 auto 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.invitation-text span { color: var(--maroon); font-weight: 600; }
+.invitation-text.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------------------------- */
+/* Media Container              */
+/* ---------------------------- */
+.invitation-media {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 4px solid var(--gold);
+  box-shadow: 10px 20px 13px rgba(0,0,0,0.18);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+  aspect-ratio: 3 / 4;
+}
+.invitation-media.visible { opacity: 1; transform: translateY(0); }
+
+/* Glow animation */
+.glow-anim {
+  animation: softGlow 4.5s ease-in-out infinite alternate;
+}
+@keyframes softGlow {
+  from { box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15); }
+  to   { box-shadow: 0 12px 32px rgba(232, 180, 103, 0.45); }
+}
+
+/* Video styling */
+.video-true {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+
+/* Venue Section Styling */
+.venue-section {
+  margin-top: 60px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.venue-section.visible { opacity: 1; transform: translateY(0); }
+
+/* Divider Images */
+.venue-divider-row {
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.venue-divider-row.visible { opacity: 0.35; transform: translateY(0); }
+.venue-divider-image { width: 330px; max-width: 90%; margin: 0 auto; display: block; }
+
+/* Invitation-style gold dividers with glow */
+.invitation-divider {
+      width: 143px;
+    height: 3px;
+    margin: -23px auto 19px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    border-radius: 5px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+    box-shadow: 0 0 8px rgba(232, 180, 103, 0.5);
+    animation: softGlowDivider 3s ease-in-out infinite alternate;
+}
+.invitation-divider.visible,
+.invitation-divide.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.invitation-divide{
+  width: 143px;
+    height: 3px;
+    margin: 3px auto 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    border-radius: 5px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease-out;
+    box-shadow: 0 0 8px rgba(232, 180, 103, 0.5);
+    animation: softGlowDivider 3s ease-in-out infinite alternate;
+
+}
+
+@keyframes softGlowDivider {
+  0% { box-shadow: 0 0 5px rgba(232,180,103,0.3); }
+  50% { box-shadow: 0 0 12px rgba(232,180,103,0.6); }
+  100% { box-shadow: 0 0 5px rgba(232,180,103,0.3); }
+}
+
+/* Title */
+.venue-title {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  color: var(--maroon);
+  margin-bottom: 30px;
+}
+
+/* Venue Content Flex */
+.venue-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+/* Left Column */
+.venue-info-column { flex: 1; min-width: 240px; }
+
+/* Info Row */
+.venue-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease-out;
+}
+.venue-info-row.visible { opacity: 1; transform: translateY(0); }
+.venue-icon { display: inline-block; flex-shrink: 0; }
+.venue-info { font-family: "Source Sans 3", sans-serif; font-size: 16px; color: var(--text-brown); line-height: 1.5; margin: 0; text-align: left; }
+
+/* Directions Button */
+.btn-get-directions {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: var(--maroon);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(138, 51, 52, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 1s, transform 1s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.btn-get-directions.visible { opacity: 1; transform: translateY(0); }
+.btn-get-directions:hover { box-shadow: 0 6px 15px rgba(138,51,52,0.6); }
+.btn-get-directions:active { transform: scale(0.98); }
+
+/* Right Column: Image */
+.venue-image-column {
+  flex: 0 0 120px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.venue-image-column img {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  transition: all 1s ease-out;
+}
+.venue-image-column img.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+/* Responsive: keep left-right layout on small screens */
+@media (max-width: 660px) {
+  .venue-content {
+    flex-direction: row; /* force left-right */
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .venue-info-column { flex: 1 1 60%; min-width: 200px; }
+  .venue-image-column { flex: 0 0 35%; margin-top: 0; }
+  .venue-image-column img { width: 100%; height: auto; }
+  .venue-info { text-align: left; }
+}
+
+.small-footer {
+  margin-top: 30px;
+  margin-bottom: -30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 6px 0;
+  background: transparent; /* keeps it minimal */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 1s ease-out;
+  z-index: 1000;
+}
+html {
+  scroll-behavior: smooth;
+}
+.final{
+    margin-top: 50px;
+    margin-bottom: -20px;
+  }
+
+
+.small-footer-text {
+font-family: "Source Sans 3", sans-serif;
+  font-size: 12px;
+  color: var(--text-brown);
+}
+
+/* Glow animation keyframes */
+@keyframes softGlowDivider {
+  0% { box-shadow: 0 0 6px rgba(232,180,103,0.3); }
+  50% { box-shadow: 0 0 10px rgba(232,180,103,0.6); }
+  100% { box-shadow: 0 0 6px rgba(232,180,103,0.3); }
+}
+
